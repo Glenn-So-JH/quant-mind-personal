@@ -20,7 +20,7 @@ Edit the `.env` file with your actual API keys:
 ```bash
 # QuantMind Configuration
 LLAMA_CLOUD_API_KEY=your_actual_llama_cloud_api_key
-OPENAI_API_KEY=your_actual_openai_api_key
+ANTHROPIC_API_KEY=your_actual_anthropic_api_key
 
 # Optional: QuantMind Settings
 QUANTMIND_LOG_LEVEL=INFO
@@ -62,7 +62,7 @@ QuantMind automatically searches for `.env` files in these locations:
 
 ### API Keys
 - `LLAMA_CLOUD_API_KEY` - LlamaParse Cloud API key
-- `OPENAI_API_KEY` - OpenAI API key
+- `ANTHROPIC_API_KEY` - Anthropic API key (Claude, via LiteLLM)
 
 ### QuantMind Settings
 - `QUANTMIND_LOG_LEVEL` - Logging level (DEBUG, INFO, WARNING, ERROR)

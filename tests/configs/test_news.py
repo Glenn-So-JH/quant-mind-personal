@@ -16,7 +16,7 @@ from quantmind.configs.news import (
 class NewsFlowCfgTests(unittest.TestCase):
     def test_defaults(self):
         cfg = NewsFlowCfg()
-        self.assertEqual(cfg.model, "gpt-4o")
+        self.assertEqual(cfg.model, "litellm/anthropic/claude-opus-4-8")
         self.assertEqual(cfg.materiality_threshold, "medium")
 
 

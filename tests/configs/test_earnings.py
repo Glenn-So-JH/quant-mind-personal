@@ -16,7 +16,7 @@ from quantmind.configs.earnings import (
 class EarningsFlowCfgTests(unittest.TestCase):
     def test_defaults(self):
         cfg = EarningsFlowCfg()
-        self.assertEqual(cfg.model, "gpt-4o")
+        self.assertEqual(cfg.model, "litellm/anthropic/claude-opus-4-8")
         self.assertTrue(cfg.detect_surprises)
 
 

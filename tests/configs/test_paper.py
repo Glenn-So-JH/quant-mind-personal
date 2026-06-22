@@ -19,7 +19,7 @@ from quantmind.configs.paper import (
 class PaperFlowCfgTests(unittest.TestCase):
     def test_defaults(self):
         cfg = PaperFlowCfg()
-        self.assertEqual(cfg.model, "gpt-4o")
+        self.assertEqual(cfg.model, "litellm/anthropic/claude-opus-4-8")
         self.assertTrue(cfg.extract_methodology)
         self.assertTrue(cfg.extract_limitations)
         self.assertIsNone(cfg.asset_class_hint)

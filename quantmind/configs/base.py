@@ -16,7 +16,9 @@ class BaseFlowCfg(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     # Model & execution
-    model: str = "gpt-4o"
+    # Routed to the Anthropic API via LiteLLM (the `litellm/` prefix tells the
+    # OpenAI Agents SDK to use its LiteLLM adapter). Needs ANTHROPIC_API_KEY.
+    model: str = "litellm/anthropic/claude-opus-4-8"
     model_settings: ModelSettings | None = None
     max_turns: int = 10
     timeout_seconds: float = 300.0
@@ -32,7 +34,9 @@ class BaseFlowCfg(BaseModel):
     workflow_name: str | None = None
     trace_metadata: dict[str, str] | None = None
     trace_include_sensitive_data: bool = True
-    tracing_disabled: bool = False
+    # Default on for a non-OpenAI setup: the Agents SDK exports traces to
+    # OpenAI's backend, which needs OPENAI_API_KEY and warns without it.
+    tracing_disabled: bool = True
     archive_trajectory: bool = True
 
     # Cost / budget guardrails (enforced in PR5+)

@@ -167,7 +167,7 @@ from quantmind.flows import paper_flow
 async def main() -> None:
     paper = await paper_flow(
         ArxivIdentifier(id="2401.12345"),
-        cfg=PaperFlowCfg(model="gpt-4o-mini"),
+        cfg=PaperFlowCfg(model="litellm/anthropic/claude-haiku-4-5"),
     )
     print(paper.model_dump_json(indent=2))
 
@@ -192,7 +192,7 @@ async def main() -> None:
     result = await batch_run(
         paper_flow,
         inputs,
-        cfg=PaperFlowCfg(model="gpt-4o-mini"),
+        cfg=PaperFlowCfg(model="litellm/anthropic/claude-haiku-4-5"),
         concurrency=3,
         on_error="skip",
         on_progress=lambda done, total: print(f"{done}/{total}"),
@@ -214,7 +214,7 @@ from quantmind.magic import resolve_magic_input
 
 async def main() -> None:
     inp, cfg = await resolve_magic_input(
-        "Pull arXiv 2401.12345 about cross-sectional momentum; use gpt-4o-mini.",
+        "Pull arXiv 2401.12345 about cross-sectional momentum; use claude-haiku-4-5.",
         target_flow=paper_flow,
     )
     paper = await paper_flow(inp, cfg=cfg)

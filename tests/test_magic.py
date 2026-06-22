@@ -134,7 +134,7 @@ class ResolveMagicInputTests(unittest.IsolatedAsyncioTestCase):
         self.assertIs(cfg, resolved.cfg_obj)
         # Resolver agent was given a name derived from the flow.
         self.assertEqual(captured["name"], "magic_resolver_paper_flow")
-        self.assertEqual(captured["model"], "gpt-4o-mini")
+        self.assertEqual(captured["model"], "litellm/anthropic/claude-haiku-4-5")
 
     async def test_custom_resolver_instructions(self) -> None:
         captured: dict[str, object] = {}
